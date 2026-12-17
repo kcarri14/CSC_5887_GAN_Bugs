@@ -26,7 +26,7 @@ model_path = Path("outputs/best_classifier.pth")
 gwss = "gwss"
 
 batch = 10
-epochs = 3
+epochs = 8
 learning_rate = 0.0001
 random_seed = 42
 
@@ -223,7 +223,7 @@ def train_model(model, loaders, device, classes):
         )
 
         print(
-            f"Epoch {epoch + 1}/{NUM_EPOCHS} | "
+            f"Epoch {epoch + 1}/{epochs} | "
             f"Train loss: {train_loss:.4f} | "
             f"Train accuracy: {train_accuracy:.4f} | "
             f"Validation loss: {val_loss:.4f} | "
@@ -348,13 +348,13 @@ def main():
     # Evaluate on the test set once your experiment choices are fixed.
     # Uncomment this block when you are ready for the final evaluation.
     #
-    # evaluate_model(
-    #     model=model,
-    #     loader=loaders["test"],
-    #     classes=classes,
-    #     device=device,
-    #     split_name="test",
-    # )
+    evaluate_model(
+        model=model,
+        loader=loaders["test"],
+        classes=classes,
+        device=device,
+        split_name="test",
+    )
 
 
 if __name__ == "__main__":
