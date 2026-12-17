@@ -2,3 +2,15 @@
 data/
 data.zip
 .venv/
+.tools/
+.python/
+.uv-cache/
+.cache/
+.models/
+__pycache__/
+data.zip*.part
+uv-download.zip
+
+# Local experiment results and presentation exports. Existing tracked files
+# under outputs/ remain tracked; share new results explicitly when needed.
+/outputs/*/
